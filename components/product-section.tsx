@@ -403,10 +403,16 @@ export function ProductSection({ products }: { products: ProductItem[] }) {
                   >
                     <div className="relative aspect-[4/3] w-full bg-stone-100">
                       <img
-                        src={getOptimizedImageUrl(product.src || "/placeholder.jpg", 480)}
+                        src={getOptimizedImageUrl(product.src || "/placeholder.jpg", 640)}
                         alt={product.title}
                         loading="lazy"
                         className="h-full w-full object-cover grayscale-[35%]"
+                        onError={(e) => {
+                          const img = e.target as HTMLImageElement
+                          if (product.src && img.src !== product.src) {
+                            img.src = product.src
+                          }
+                        }}
                       />
                       <span className="absolute left-2.5 top-2.5 rounded-full bg-stone-900/80 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider text-amber-100">
                         Prossimo raccolto

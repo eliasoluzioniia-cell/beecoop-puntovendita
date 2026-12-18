@@ -9,18 +9,18 @@ const WHATSAPP_URL = `https://wa.me/393403965366?text=${encodeURIComponent(
 export function SiteHeader() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-amber-200/15 bg-stone-950/65 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 text-amber-50 md:px-10">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3.5 text-amber-50 sm:px-6 md:px-10 md:py-4">
         {/* Brand Logo */}
         <a
           href="/#hero"
-          className="flex items-center gap-1.5 text-xl font-black tracking-wider text-amber-50 transition-opacity hover:opacity-85 md:text-2xl"
+          className="flex shrink-0 items-center gap-1 text-lg font-black tracking-wider text-amber-50 transition-opacity hover:opacity-85 sm:text-xl md:text-2xl"
         >
           <span className="font-serif">BEE</span>
           <span className="text-amber-400 font-serif">COOP</span>
         </a>
 
         {/* Navigation */}
-        <nav className="flex items-center gap-4 text-[11px] md:text-xs uppercase tracking-[0.2em] text-amber-50/90 md:gap-8">
+        <nav className="flex items-center gap-2.5 text-[10px] sm:gap-5 md:gap-8 sm:text-[11px] md:text-xs uppercase tracking-[0.16em] sm:tracking-[0.2em] text-amber-50/90 whitespace-nowrap">
           <a href="/#bee-box" className="hidden sm:inline transition-colors hover:text-amber-300">
             Bee Box
           </a>

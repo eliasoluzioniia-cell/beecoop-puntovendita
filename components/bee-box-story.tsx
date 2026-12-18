@@ -63,11 +63,11 @@ export function BeeBoxStory() {
     <section
       id="bee-box"
       ref={sectionRef}
-      className="relative bg-[#faf6ef] text-stone-800 border-b border-amber-900/10 md:min-h-[210vh]"
+      className="relative bg-[#faf6ef] text-stone-800 border-b border-amber-900/10 min-h-[175vh] md:min-h-[210vh]"
     >
-      <div className="md:sticky md:top-0 md:min-h-screen flex items-center py-20 md:py-24 px-6 md:px-14">
+      <div className="sticky top-0 min-h-[100dvh] flex items-center py-16 md:py-24 px-5 sm:px-6 md:px-14">
         <div className="mx-auto max-w-7xl w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 sm:gap-10 lg:gap-16 items-center">
             {/* Colonna Video Bee Box controllato dallo scorrimento */}
             <div className="relative overflow-hidden rounded-3xl border border-amber-900/15 bg-[#f4ead8] shadow-lg">
               <video
