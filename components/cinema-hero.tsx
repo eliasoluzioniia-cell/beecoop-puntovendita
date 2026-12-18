@@ -49,14 +49,14 @@ export function CinemaHero() {
             preload="metadata"
             poster="/assets/blog/gruppo-raccolta-olive.jpg"
             onError={() => setUseStaticCover(true)}
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover brightness-110"
           >
             <source src="/video/hero-beecoop.mp4" type="video/mp4" />
           </video>
         )}
 
         {/* Leggero velo scuro caldo per massima leggibilità */}
-        <div className="absolute inset-0 bg-gradient-to-b from-stone-950/70 via-stone-950/45 to-stone-950/80" />
+        <div className="absolute inset-0 bg-gradient-to-b from-stone-950/40 via-stone-950/20 to-stone-950/50" />
       </div>
 
       {/* Contenuto in Sovrimpressione */}

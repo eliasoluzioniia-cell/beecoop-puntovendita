@@ -1,20 +1,56 @@
 "use client"
 
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Volume2, VolumeX } from "lucide-react"
 
 export function MusicToggle() {
   const audioRef = useRef<HTMLAudioElement | null>(null)
-  const [isPlaying, setIsPlaying] = useState(false)
+  const userPausedRef = useRef(false)
+  const [isPlaying, setIsPlaying] = useState(true)
+
+  useEffect(() => {
+    const audio = audioRef.current
+    if (!audio) return
+
+    const tryPlay = () => {
+      if (userPausedRef.current) return
+      audio
+        .play()
+        .then(() => {
+          setIsPlaying(true)
+          cleanupUnlock()
+        })
+        .catch(() => {
+          // Il browser attende la prima interazione (es. clic su "Entra nel sogno")
+        })
+    }
+
+    const cleanupUnlock = () => {
+      window.removeEventListener("pointerdown", tryPlay)
+      window.removeEventListener("keydown", tryPlay)
+      window.removeEventListener("touchstart", tryPlay)
+    }
+
+    tryPlay()
+    window.addEventListener("pointerdown", tryPlay, { passive: true })
+    window.addEventListener("keydown", tryPlay, { passive: true })
+    window.addEventListener("touchstart", tryPlay, { passive: true })
+
+    return () => {
+      cleanupUnlock()
+    }
+  }, [])
 
   const toggleMusic = () => {
     const audio = audioRef.current
     if (!audio) return
 
     if (isPlaying) {
+      userPausedRef.current = true
       audio.pause()
       setIsPlaying(false)
     } else {
+      userPausedRef.current = false
       audio
         .play()
         .then(() => setIsPlaying(true))
@@ -24,7 +60,7 @@ export function MusicToggle() {
 
   return (
     <>
-      <audio ref={audioRef} loop preload="none">
+      <audio ref={audioRef} autoPlay loop preload="auto">
         <source src="/assets/beecoop-inno.mp3" type="audio/mpeg" />
       </audio>
 
@@ -46,7 +82,7 @@ export function MusicToggle() {
           ) : (
             <VolumeX className="h-4 w-4 text-amber-300 shrink-0" />
           )}
-          <span className="hidden sm:inline">{isPlaying ? "Musica ON" : "Musica"}</span>
+          <span className="hidden sm:inline">{isPlaying ? "Musica ON" : "Musica OFF"}</span>
           {/* Mini interruttore visivo */}
           <span
             className={`relative inline-flex h-4 w-7 items-center rounded-full transition-colors ${
