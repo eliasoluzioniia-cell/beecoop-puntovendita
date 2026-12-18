@@ -4,6 +4,25 @@ const notion = new Client({
   auth: process.env.NOTION_TOKEN,
 })
 
+function sanitizeText(text: string): string {
+  if (!text) return text
+  return text
+    .replace(/Artiginato/gi, (m) => (m[0] === "A" ? "Artigianato" : "artigianato"))
+    .replace(/Coffà/gi, (m) => (m[0] === "C" ? "Coffa" : "coffa"))
+}
+
+const CATALOG_DUPLICATE_TITLES = new Set([
+  "olio",
+  "box",
+  "frutti",
+  "erbe",
+  "erbe aromatiche",
+  "ortaggi",
+  "artigianato",
+  "artigianato ed accessori",
+  "artiginato ed accessori",
+])
+
 export interface GalleryItem {
   src: string
   srcMobile?: string
@@ -264,7 +283,7 @@ export async function getCategories(): Promise<Record<string, string>> {
     const response = await queryDatabase(databaseId)
     const categoriesMap: Record<string, string> = {}
     response.results.forEach((page: any) => {
-      const name = page.properties.Categoria?.title?.map((t: any) => t.plain_text).join("") || ""
+      const name = sanitizeText(page.properties.Categoria?.title?.map((t: any) => t.plain_text).join("") || "")
       if (name) {
         categoriesMap[page.id] = name
       }
@@ -305,19 +324,19 @@ export async function getProducts(): Promise<ProductItem[]> {
 
     return response.results.map((page: any) => {
       const id = page.id
-      const title = page.properties.Prodotto?.title?.map((t: any) => t.plain_text).join("") || "Prodotto Senza Nome"
+      const title = sanitizeText(page.properties.Prodotto?.title?.map((t: any) => t.plain_text).join("") || "Prodotto Senza Nome")
       const price = page.properties.Prezzo?.number || 0
-      const description = page.properties.Descrizione?.rich_text?.map((t: any) => t.plain_text).join("") || ""
+      const description = sanitizeText(page.properties.Descrizione?.rich_text?.map((t: any) => t.plain_text).join("") || "")
       const stripeLink = page.properties["Link Stripe/Checkout"]?.url || ""
       const src = getImageUrlFromProperty(page.properties.Immagine)
       const available = page.properties.Disponibile?.checkbox !== false // default true se non specificato
       
       const catRelation = page.properties.Categorie?.relation || []
-      const category = catRelation.map((rel: any) => categoriesMap[rel.id]).filter(Boolean).join(", ") || "Generico"
+      const category = sanitizeText(catRelation.map((rel: any) => categoriesMap[rel.id]).filter(Boolean).join(", ") || "Generico")
       
-      const weight = page.properties["Peso/Formato"]?.rich_text?.map((t: any) => t.plain_text).join("") || ""
-      const ingredients = page.properties.Ingredienti?.rich_text?.map((t: any) => t.plain_text).join("") || ""
-      const producer = page.properties.Produttore?.select?.name || "Bee Coop"
+      const weight = sanitizeText(page.properties["Peso/Formato"]?.rich_text?.map((t: any) => t.plain_text).join("") || "")
+      const ingredients = sanitizeText(page.properties.Ingredienti?.rich_text?.map((t: any) => t.plain_text).join("") || "")
+      const producer = sanitizeText(page.properties.Produttore?.select?.name || "Bee Coop")
 
       return { id, title, price, description, stripeLink, src, available, category, weight, ingredients, producer }
     })
@@ -491,15 +510,22 @@ export async function getBlogPosts(): Promise<BlogPost[]> {
     const posts: BlogPost[] = []
 
     for (const page of response.results) {
-      const title =
+      const rawTitle =
         page.properties.Titolo?.title?.map((t: any) => t.plain_text).join("") ||
         page.properties["Nome Progetto"]?.title?.map((t: any) => t.plain_text).join("") ||
         "Storia dalla Comunità"
+      const title = sanitizeText(rawTitle.trim())
 
-      const excerpt =
+      // Escludi le schede duplicate della Galleria Prodotti (Olio, Box, Frutti, Erbe, Ortaggi, ecc.)
+      if (CATALOG_DUPLICATE_TITLES.has(title.toLowerCase())) {
+        continue
+      }
+
+      const excerpt = sanitizeText(
         page.properties.Intro?.rich_text?.map((t: any) => t.plain_text).join("") ||
         page.properties.Descrizione?.rich_text?.map((t: any) => t.plain_text).join("") ||
         ""
+      )
 
       let coverImage =
         getImageUrlFromProperty(page.properties.Copertina) ||

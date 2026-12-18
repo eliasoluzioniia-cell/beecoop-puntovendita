@@ -157,19 +157,13 @@
 
 @layer base {
   html {
-    scroll-snap-type: y mandatory;
     scroll-behavior: smooth;
-  }
-  @media (max-width: 768px) {
-    html {
-      scroll-snap-type: y proximity;
-    }
   }
   * {
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-[#faf6ef] text-stone-900;
   }
 }
 

@@ -1,30 +1,22 @@
+import { ShopDoorIntro } from "@/components/shop-door-intro"
 import { SiteHeader } from "@/components/site-header"
-import { VerticalGallery } from "@/components/horizontal-gallery"
+import { CinemaHero } from "@/components/cinema-hero"
+import { BeeBoxStory } from "@/components/bee-box-story"
 import { ProductSection } from "@/components/product-section"
-import { EditorialGrid } from "@/components/editorial-grid"
+import { PartnerHive } from "@/components/partner-hive"
 import { BlogSection } from "@/components/blog-section"
 import { AboutSection } from "@/components/about-section"
 import { ContactSection } from "@/components/contact-section"
-import { VideoBg } from "@/components/video-bg"
-import { getGallery, getGrid, getAbout, getProducts, getBlogPosts } from "@/lib/notion"
+import { getAbout, getProducts, getBlogPosts } from "@/lib/notion"
 
 // Forza il rendering dinamico per recuperare i dati in tempo reale ed evitare la scadenza degli URL delle immagini di Notion
 export const dynamic = "force-dynamic"
 
 export default async function Page() {
-  // Eseguiamo il fetch in parallelo da Notion.
-  // Se una chiamata fallisce, intercettiamo l'errore per caricare i fallback senza rompere il sito.
-  const [galleryData, productsData, gridData, aboutData, blogData] = await Promise.all([
-    getGallery().catch((err) => {
-      console.error("Errore nel recupero della galleria Notion:", err)
-      return []
-    }),
+  // Eseguiamo il fetch in parallelo da Notion (gestione Notion inalterata).
+  const [productsData, aboutData, blogData] = await Promise.all([
     getProducts().catch((err) => {
       console.error("Errore nel recupero dei prodotti Notion:", err)
-      return []
-    }),
-    getGrid().catch((err) => {
-      console.error("Errore nel recupero della griglia Notion:", err)
       return []
     }),
     getAbout().catch((err) => {
@@ -38,29 +30,32 @@ export default async function Page() {
   ])
 
   return (
-    <main id="top" className="relative scrollbar-none min-h-screen">
-      {/* Sfondo Video 3D Parallattico e Musica di Sottofondo */}
-      <VideoBg />
+    <main id="top" className="relative min-h-screen bg-[#faf6ef] text-stone-900">
+      {/* 1. L'Intro: La Porta della Bottega (solo prima visita della sessione) */}
+      <ShopDoorIntro />
 
       {/* Navigation Bar */}
       <SiteHeader />
 
-      {/* Slide Hero Iniziali (Galleria da Notion o fallback Bee Coop) */}
-      <VerticalGallery slides={galleryData} />
+      {/* 2. La Hero Section: Schermo di Cinema con video */}
+      <CinemaHero />
 
-      {/* Sezione Community (Griglia editoriale delle storie) */}
-      <EditorialGrid images={gridData} />
+      {/* 3. La Sezione Narrativa: la Bee Box che si compone con il cuore */}
+      <BeeBoxStory />
 
-      {/* Sezione Blog / Diario di Borgo Cascino & Bottega (Sincronizzato con Facebook post-approvazione Andrea) */}
-      <BlogSection posts={blogData} />
-
-      {/* Sezione E-commerce (Catalogo Prodotti da Notion con Checkout Stripe) */}
+      {/* 4. Lo Shop e le Schede Prodotto + Box logistico rassicurante */}
       <ProductSection products={productsData} />
 
-      {/* Sezione Storia Cooperativa (Chi Siamo) */}
+      {/* 5. Sezione Partner: L'Alveare della Rete */}
+      <PartnerHive />
+
+      {/* 6. Diario di Comunità / Blog (solo racconti autentici, senza duplicati catalogo) */}
+      <BlogSection posts={blogData} />
+
+      {/* Storia Cooperativa (Chi Siamo) */}
       <AboutSection data={aboutData} />
 
-      {/* Sezione Contatti e Footer */}
+      {/* Contatti (info@beecoop.it + WhatsApp Business) e Footer */}
       <ContactSection />
     </main>
   )

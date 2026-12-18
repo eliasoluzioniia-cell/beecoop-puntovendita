@@ -1,39 +1,49 @@
 "use client"
 
+import { MessageCircle } from "lucide-react"
+
+const WHATSAPP_URL = `https://wa.me/393403965366?text=${encodeURIComponent(
+  "Ciao Bee Coop! Vorrei informazioni sui vostri prodotti."
+)}`
+
 export function SiteHeader() {
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
-      <div className="flex items-center justify-between px-6 py-6 text-white md:px-14">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-amber-200/15 bg-stone-950/65 backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 text-amber-50 md:px-10">
         {/* Brand Logo */}
         <a
-          href="/"
-          className="pointer-events-auto flex items-center gap-2 text-2xl font-black tracking-wider text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)] transition-opacity hover:opacity-80 md:text-3xl"
+          href="/#hero"
+          className="flex items-center gap-1.5 text-xl font-black tracking-wider text-amber-50 transition-opacity hover:opacity-85 md:text-2xl"
         >
-          <span className="text-white font-serif">BEE</span>
-          <span className="text-[#2487ce] font-serif">COOP</span>
+          <span className="font-serif">BEE</span>
+          <span className="text-amber-400 font-serif">COOP</span>
         </a>
 
         {/* Navigation */}
-        <nav className="pointer-events-auto flex items-center gap-5 text-[10px] md:text-xs uppercase tracking-[0.25em] text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)] md:gap-10">
-          <a href="/#progetto" className="transition-opacity hover:opacity-60">
-            Il Progetto
+        <nav className="flex items-center gap-4 text-[11px] md:text-xs uppercase tracking-[0.2em] text-amber-50/90 md:gap-8">
+          <a href="/#bee-box" className="hidden sm:inline transition-colors hover:text-amber-300">
+            Bee Box
           </a>
-          <a href="/#blog" className="transition-opacity hover:opacity-60">
-            Blog
-          </a>
-          <a href="/shop" className="transition-opacity hover:opacity-60">
+          <a href="/#prodotti" className="font-semibold text-amber-300 transition-colors hover:text-amber-200">
             Shop
           </a>
-          <a href="/#about" className="hidden transition-opacity hover:opacity-60 sm:inline">
-            Chi Siamo
+          <a href="/#partner" className="hidden md:inline transition-colors hover:text-amber-300">
+            Partner
           </a>
-          <a 
-            href="https://www.beecoop.it/" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="flex items-center gap-1 rounded-full border border-white/20 bg-black/40 px-3 py-1.5 transition-all hover:bg-[#2487ce] hover:text-white hover:border-[#2487ce] font-semibold"
+          <a href="/#blog" className="transition-colors hover:text-amber-300">
+            Diario
+          </a>
+          <a href="/#contact" className="hidden sm:inline transition-colors hover:text-amber-300">
+            Contatti
+          </a>
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-white transition-all hover:bg-emerald-500"
           >
-            Sito Ufficiale
+            <MessageCircle className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">WhatsApp</span>
           </a>
         </nav>
       </div>
