@@ -35,6 +35,7 @@ export default function RootLayout({
   return (
     <html lang="it" className={`dark ${raleway.variable} ${poppins.variable}`}>
       <head>
+        <link rel="preload" as="video" href="/assets/bee%20coop.mp4" type="video/mp4" />
         <Script
           id="gtm-script"
           strategy="afterInteractive"

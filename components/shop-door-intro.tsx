@@ -79,6 +79,8 @@ export function ShopDoorIntro() {
           loop
           muted
           playsInline
+          preload="auto"
+          poster="/assets/blog/gruppo-raccolta-olive.jpg"
           className="h-full w-full object-cover scale-[1.35] will-change-transform"
         >
           <source src="/assets/bee%20coop.mp4" type="video/mp4" />
