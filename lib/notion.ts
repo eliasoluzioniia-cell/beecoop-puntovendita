@@ -28,8 +28,11 @@ export interface GalleryItem {
   srcMobile?: string
   title: string
   description?: string
+  link?: string
   containImage?: boolean
   hideText?: boolean
+  tags?: string[]
+  section?: "partner" | "galleria"
 }
 
 export interface GridItem {
@@ -198,14 +201,39 @@ export async function getGallery(): Promise<GalleryItem[]> {
     })
 
     return response.results.map((page: any) => {
-      const title = page.properties.Titolo?.title?.map((t: any) => t.plain_text).join("") || ""
+      const title = sanitizeText(page.properties.Titolo?.title?.map((t: any) => t.plain_text).join("") || "")
       const src = getImageUrlFromProperty(page.properties.Immagine)
       const srcMobile = getImageUrlFromProperty(page.properties["Immagine Mobile"] || page.properties["ImmagineMobile"] || page.properties["Foto Mobile"] || page.properties["Mobile"]) || undefined
-      const description = page.properties.Didascalia?.rich_text?.map((t: any) => t.plain_text).join("") || ""
-      const tags = page.properties.Tag?.multi_select?.map((t: any) => t.name) || []
+      const description = sanitizeText(page.properties.Didascalia?.rich_text?.map((t: any) => t.plain_text).join("") || "")
+      const tags: string[] = page.properties.Tag?.multi_select?.map((t: any) => t.name) || []
+      const sezioneSelect = page.properties.Sezione?.select?.name || ""
+      const sezioneMulti: string[] = page.properties.Sezione?.multi_select?.map((t: any) => t.name) || []
+      const allLabels = [...tags, sezioneSelect, ...sezioneMulti].map((l) => l.toLowerCase())
+
+      const isPartner =
+        allLabels.some((l) => l.includes("partner")) ||
+        title.toLowerCase().includes("partner")
+      const section: "partner" | "galleria" = isPartner ? "partner" : "galleria"
+
+      const linkProp =
+        page.properties.Link ||
+        page.properties["Link Partner"] ||
+        page.properties.Sito ||
+        page.properties["Sito Web"] ||
+        page.properties.URL
+      const rawLink =
+        linkProp?.url ||
+        linkProp?.rich_text?.map((t: any) => t.plain_text).join("").trim() ||
+        ""
+      const link = rawLink
+        ? rawLink.startsWith("http://") || rawLink.startsWith("https://")
+          ? rawLink
+          : `https://${rawLink}`
+        : undefined
+
       const containImage = tags.includes("Intera") || tags.includes("No Ritaglio") || tags.includes("Contieni") || tags.includes("Solo Immagine")
       const hideText = tags.includes("No Testo") || tags.includes("Nascondi Testo") || (tags.includes("Solo Immagine") && !tags.includes("Intera"))
-      return { title, src, srcMobile, description, containImage, hideText }
+      return { title, src, srcMobile, description, link, containImage, hideText, tags, section }
     }).filter((item: GalleryItem) => item.src !== "")
   } catch (error) {
     console.error("Errore getGallery da Notion, provo query semplice senza filtri:", error)
