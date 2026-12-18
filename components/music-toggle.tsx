@@ -7,10 +7,18 @@ export function MusicToggle() {
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const userPausedRef = useRef(false)
   const [isPlaying, setIsPlaying] = useState(true)
+  const [volume, setVolume] = useState(0.5)
 
   useEffect(() => {
     const audio = audioRef.current
     if (!audio) return
+    audio.volume = volume
+  }, [volume])
+
+  useEffect(() => {
+    const audio = audioRef.current
+    if (!audio) return
+    audio.volume = 0.5
 
     const tryPlay = () => {
       if (userPausedRef.current) return
@@ -51,6 +59,7 @@ export function MusicToggle() {
       setIsPlaying(false)
     } else {
       userPausedRef.current = false
+      audio.volume = volume
       audio
         .play()
         .then(() => setIsPlaying(true))
@@ -64,17 +73,17 @@ export function MusicToggle() {
         <source src="/assets/beecoop-inno.mp3" type="audio/mpeg" />
       </audio>
 
-      <div className="fixed bottom-5 left-5 z-50">
+      <div className="fixed bottom-5 left-5 z-50 flex items-center gap-2 rounded-full border border-amber-400/50 bg-stone-900/90 p-1.5 shadow-xl backdrop-blur-md">
         <button
           type="button"
           onClick={toggleMusic}
           role="switch"
           aria-checked={isPlaying}
           aria-label={isPlaying ? "Disattiva musica di sottofondo" : "Attiva musica di sottofondo"}
-          className={`group flex items-center gap-2.5 rounded-full border px-4 py-2.5 text-xs font-semibold uppercase tracking-wider shadow-xl backdrop-blur-md transition-all duration-300 cursor-pointer ${
+          className={`flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold uppercase tracking-wider transition-all duration-300 cursor-pointer ${
             isPlaying
-              ? "border-amber-400 bg-amber-500 text-stone-950 shadow-[0_0_24px_rgba(245,158,11,0.45)]"
-              : "border-amber-200/30 bg-stone-900/85 text-amber-100 hover:border-amber-400/70 hover:bg-stone-900"
+              ? "bg-amber-500 text-stone-950"
+              : "bg-transparent text-amber-100 hover:bg-white/10"
           }`}
         >
           {isPlaying ? (
@@ -82,20 +91,27 @@ export function MusicToggle() {
           ) : (
             <VolumeX className="h-4 w-4 text-amber-300 shrink-0" />
           )}
-          <span className="hidden sm:inline">{isPlaying ? "Musica ON" : "Musica OFF"}</span>
-          {/* Mini interruttore visivo */}
-          <span
-            className={`relative inline-flex h-4 w-7 items-center rounded-full transition-colors ${
-              isPlaying ? "bg-stone-900/30" : "bg-amber-100/20"
-            }`}
-          >
-            <span
-              className={`inline-block h-3 w-3 transform rounded-full bg-white shadow transition-transform ${
-                isPlaying ? "translate-x-3.5" : "translate-x-0.5"
-              }`}
-            />
-          </span>
+          <span className="hidden sm:inline">{isPlaying ? "ON" : "OFF"}</span>
         </button>
+
+        {/* Cursore volume (default 50%, regolabile fino al 100%) */}
+        {isPlaying && (
+          <div className="flex items-center gap-2 pr-3 pl-1">
+            <input
+              type="range"
+              min={0}
+              max={1}
+              step={0.05}
+              value={volume}
+              onChange={(e) => setVolume(parseFloat(e.target.value))}
+              aria-label="Volume musica"
+              className="h-1.5 w-16 sm:w-20 cursor-pointer accent-amber-400"
+            />
+            <span className="text-[10px] font-semibold text-amber-200 w-7 text-right tabular-nums">
+              {Math.round(volume * 100)}%
+            </span>
+          </div>
+        )}
       </div>
     </>
   )

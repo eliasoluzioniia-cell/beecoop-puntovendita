@@ -73,7 +73,7 @@ export function BeeBoxStory() {
               ref={videoRef}
               muted
               playsInline
-              preload="metadata"
+              preload="auto"
               autoPlay={reducedMotion}
               loop={reducedMotion}
               className="w-full aspect-[16/9] max-h-[46dvh] sm:max-h-[50dvh] md:max-h-[52dvh] object-cover block"
