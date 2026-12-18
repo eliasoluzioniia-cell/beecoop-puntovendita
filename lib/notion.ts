@@ -28,7 +28,9 @@ export interface GalleryItem {
   srcMobile?: string
   title: string
   description?: string
+  role?: string
   link?: string
+  category?: string
   containImage?: boolean
   hideText?: boolean
   tags?: string[]
@@ -205,15 +207,9 @@ export async function getGallery(): Promise<GalleryItem[]> {
       const src = getImageUrlFromProperty(page.properties.Immagine)
       const srcMobile = getImageUrlFromProperty(page.properties["Immagine Mobile"] || page.properties["ImmagineMobile"] || page.properties["Foto Mobile"] || page.properties["Mobile"]) || undefined
       const description = sanitizeText(page.properties.Didascalia?.rich_text?.map((t: any) => t.plain_text).join("") || "")
+      const role = sanitizeText(page.properties["Ruolo Etico"]?.rich_text?.map((t: any) => t.plain_text).join("") || "")
       const tags: string[] = page.properties.Tag?.multi_select?.map((t: any) => t.name) || []
-      const sezioneSelect = page.properties.Sezione?.select?.name || ""
-      const sezioneMulti: string[] = page.properties.Sezione?.multi_select?.map((t: any) => t.name) || []
-      const allLabels = [...tags, sezioneSelect, ...sezioneMulti].map((l) => l.toLowerCase())
-
-      const isPartner =
-        allLabels.some((l) => l.includes("partner")) ||
-        title.toLowerCase().includes("partner")
-      const section: "partner" | "galleria" = isPartner ? "partner" : "galleria"
+      const section: "partner" | "galleria" = "partner"
 
       const linkProp =
         page.properties.Link ||
@@ -233,7 +229,7 @@ export async function getGallery(): Promise<GalleryItem[]> {
 
       const containImage = tags.includes("Intera") || tags.includes("No Ritaglio") || tags.includes("Contieni") || tags.includes("Solo Immagine")
       const hideText = tags.includes("No Testo") || tags.includes("Nascondi Testo") || (tags.includes("Solo Immagine") && !tags.includes("Intera"))
-      return { title, src, srcMobile, description, link, containImage, hideText, tags, section }
+      return { title, src, srcMobile, description, role, link, containImage, hideText, tags, section }
     }).filter((item: GalleryItem) => item.src !== "")
   } catch (error) {
     console.error("Errore getGallery da Notion, provo query semplice senza filtri:", error)
@@ -253,6 +249,45 @@ export async function getGallery(): Promise<GalleryItem[]> {
       console.error("Errore query fallback getGallery:", fallbackError)
       return []
     }
+  }
+}
+
+export async function getPhotoGallery(): Promise<GalleryItem[]> {
+  const databaseId =
+    process.env.NOTION_PHOTO_GALLERY_DATABASE_ID || "43aeda44-6673-8182-8314-cb576a188258"
+
+  try {
+    const response = await queryDatabase(databaseId, {
+      filter: {
+        property: "Visibile",
+        checkbox: {
+          equals: true,
+        },
+      },
+      sorts: [
+        {
+          property: "Ordine",
+          direction: "ascending",
+        },
+      ],
+    })
+
+    return response.results
+      .map((page: any) => {
+        const title = sanitizeText(
+          page.properties.Titolo?.title?.map((t: any) => t.plain_text).join("") || ""
+        )
+        const src = getImageUrlFromProperty(page.properties.Immagine)
+        const description = sanitizeText(
+          page.properties.Didascalia?.rich_text?.map((t: any) => t.plain_text).join("") || ""
+        )
+        const category = sanitizeText(page.properties.Categoria?.select?.name || "")
+        return { title, src, description, category, section: "galleria" as const }
+      })
+      .filter((item: GalleryItem) => item.src !== "")
+  } catch (error) {
+    console.error("Errore getPhotoGallery da Notion:", error)
+    return []
   }
 }
 

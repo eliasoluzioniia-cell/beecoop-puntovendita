@@ -62,8 +62,8 @@ export function PartnerHive({ partners }: { partners?: GalleryItem[] }) {
     partners && partners.length > 0
       ? partners.map((item) => ({
           name: item.description || item.title || "Partner Bee Coop",
-          role: "Partner della Rete Etica",
-          description: item.description || "Fornitore solidale della rete Bee Coop.",
+          role: item.role || "Partner della Rete Etica",
+          description: item.role || item.description || "Fornitore solidale della rete Bee Coop.",
           image: item.src,
           url: item.link || "https://www.beecoop.it/",
         }))

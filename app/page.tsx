@@ -8,16 +8,24 @@ import { BlogSection } from "@/components/blog-section"
 import { AboutSection } from "@/components/about-section"
 import { CommunityGallery } from "@/components/community-gallery"
 import { ContactSection } from "@/components/contact-section"
-import { getGallery, getAbout, getProducts, getBlogPosts } from "@/lib/notion"
+import { getGallery, getPhotoGallery, getAbout, getProducts, getBlogPosts } from "@/lib/notion"
 
 // Forza il rendering dinamico per recuperare i dati in tempo reale ed evitare la scadenza degli URL delle immagini di Notion
 export const dynamic = "force-dynamic"
 
 export default async function Page() {
-  // Eseguiamo il fetch in parallelo da Notion (gestione Notion inalterata).
-  const [galleryData, productsData, aboutData, blogData] = await Promise.all([
+  // Eseguiamo il fetch in parallelo da Notion:
+  // - getGallery()      -> Bee Coop — Partner (Alveare)
+  // - getPhotoGallery() -> Bee Coop — Galleria Immagini
+  // - getBlogPosts()    -> Bee Coop — Editoriale (solo Blog)
+  // - getProducts()     -> Bee Coop — Shop: Prodotti
+  const [partnerItems, galleryItems, productsData, aboutData, blogData] = await Promise.all([
     getGallery().catch((err) => {
-      console.error("Errore nel recupero della galleria Notion:", err)
+      console.error("Errore nel recupero dei partner Notion:", err)
+      return []
+    }),
+    getPhotoGallery().catch((err) => {
+      console.error("Errore nel recupero della galleria immagini Notion:", err)
       return []
     }),
     getProducts().catch((err) => {
@@ -33,9 +41,6 @@ export default async function Page() {
       return []
     }),
   ])
-
-  const partnerItems = galleryData.filter((item) => item.section === "partner")
-  const galleryItems = galleryData.filter((item) => item.section !== "partner")
 
   return (
     <main id="top" className="relative min-h-screen bg-[#faf6ef] text-stone-900">
