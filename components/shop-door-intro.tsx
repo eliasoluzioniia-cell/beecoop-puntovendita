@@ -16,6 +16,7 @@ export function ShopDoorIntro() {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     if (prefersReducedMotion) {
       sessionStorage.setItem(SESSION_KEY, "1")
+      window.dispatchEvent(new CustomEvent("beecoop:intro-closed"))
       return
     }
 
@@ -24,6 +25,8 @@ export function ShopDoorIntro() {
     if (!alreadyOpened) {
       setVisible(true)
       document.body.style.overflow = "hidden"
+    } else {
+      window.dispatchEvent(new CustomEvent("beecoop:intro-closed"))
     }
 
     const handleReopen = () => {
@@ -48,6 +51,7 @@ export function ShopDoorIntro() {
 
     setTimeout(() => {
       setVisible(false)
+      window.dispatchEvent(new CustomEvent("beecoop:intro-closed"))
       if (scrollToShop) {
         const shopEl = document.getElementById("prodotti") || document.getElementById("shop")
         if (shopEl) {

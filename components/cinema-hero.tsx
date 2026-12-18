@@ -5,6 +5,7 @@ import { ArrowDown, ShoppingBag, HeartHandshake } from "lucide-react"
 
 export function CinemaHero() {
   const [useStaticCover, setUseStaticCover] = useState(false)
+  const [canLoadVideo, setCanLoadVideo] = useState(false)
 
   useEffect(() => {
     if (typeof window === "undefined") return
@@ -17,7 +18,19 @@ export function CinemaHero() {
 
     if (prefersReducedMotion || isSlowConnection) {
       setUseStaticCover(true)
+      return
     }
+
+    // Se l'intro è già stata aperta in questa sessione, carica subito il video hero
+    if (sessionStorage.getItem("beecoop_shop_door_opened")) {
+      setCanLoadVideo(true)
+      return
+    }
+
+    // Altrimenti attendi che la porta d'ingresso si chiuda, così tutta la banda va alla Intro
+    const handleIntroClosed = () => setCanLoadVideo(true)
+    window.addEventListener("beecoop:intro-closed", handleIntroClosed)
+    return () => window.removeEventListener("beecoop:intro-closed", handleIntroClosed)
   }, [])
 
   const scrollToSection = (id: string) => {
@@ -34,11 +47,11 @@ export function CinemaHero() {
     >
       {/* Sfondo Video o Copertina Statica */}
       <div className="absolute inset-0 z-0">
-        {useStaticCover ? (
+        {useStaticCover || !canLoadVideo ? (
           <img
             src="/assets/blog/gruppo-raccolta-olive.jpg"
             alt="I soci della cooperativa Bee Coop a Borgo Cascino"
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover brightness-110"
           />
         ) : (
           <video
