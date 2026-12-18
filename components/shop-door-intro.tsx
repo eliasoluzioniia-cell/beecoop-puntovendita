@@ -52,74 +52,49 @@ export function ShopDoorIntro() {
 
   return (
     <div
-      className={`fixed inset-0 z-[200] flex items-center justify-center overflow-hidden transition-opacity duration-300 ${
-        opening ? "pointer-events-none" : ""
+      className={`fixed inset-0 z-[200] flex items-center justify-center overflow-hidden bg-stone-950 transition-opacity duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        opening ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}
       role="dialog"
       aria-modal="true"
       aria-label="Benvenuto nella Bottega Bee Coop"
     >
-      {/* Anta Sinistra */}
+      {/* Video Animazione Vetrina Magica Bee Coop (/assets/bee coop.mp4) */}
       <div
-        className={`absolute inset-y-0 left-0 w-1/2 origin-left transition-transform duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          opening ? "-translate-x-full" : "translate-x-0"
+        className={`absolute inset-0 overflow-hidden transition-transform duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          opening ? "scale-[1.25]" : "scale-100"
         }`}
-        style={{
-          background:
-            "linear-gradient(135deg, #5c3a21 0%, #7a4e2d 35%, #663f22 70%, #4b2d17 100%)",
-          boxShadow: "inset -6px 0 24px rgba(0,0,0,0.45)",
-        }}
       >
-        {/* Cornice interna decorativa in legno e miele */}
-        <div className="absolute inset-5 sm:inset-10 border border-amber-200/25 rounded-sm pointer-events-none">
-          <div className="absolute inset-3 border border-amber-100/10 rounded-sm" />
-        </div>
-        {/* Maniglia sinistra */}
-        <div className="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 h-16 w-2 rounded-full bg-gradient-to-b from-amber-300 via-amber-500 to-amber-700 shadow-lg opacity-80" />
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="h-full w-full object-cover scale-[1.35] will-change-transform"
+        >
+          <source src="/assets/bee%20coop.mp4" type="video/mp4" />
+        </video>
+
+        {/* Leggero velo scuro caldo per massima leggibilità */}
+        <div className="absolute inset-0 bg-gradient-to-b from-stone-950/60 via-stone-950/35 to-stone-950/75 pointer-events-none" />
       </div>
 
-      {/* Anta Destra */}
-      <div
-        className={`absolute inset-y-0 right-0 w-1/2 origin-right transition-transform duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          opening ? "translate-x-full" : "translate-x-0"
-        }`}
-        style={{
-          background:
-            "linear-gradient(225deg, #5c3a21 0%, #7a4e2d 35%, #663f22 70%, #4b2d17 100%)",
-          boxShadow: "inset 6px 0 24px rgba(0,0,0,0.45)",
-        }}
-      >
-        {/* Cornice interna decorativa */}
-        <div className="absolute inset-5 sm:inset-10 border border-amber-200/25 rounded-sm pointer-events-none">
-          <div className="absolute inset-3 border border-amber-100/10 rounded-sm" />
-        </div>
-        {/* Maniglia destra */}
-        <div className="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 h-16 w-2 rounded-full bg-gradient-to-b from-amber-300 via-amber-500 to-amber-700 shadow-lg opacity-80" />
-      </div>
-
-      {/* Linea centrale di giunzione */}
-      <div
-        className={`absolute inset-y-0 left-1/2 w-[2px] -translate-x-1/2 bg-amber-950/70 transition-opacity duration-300 ${
-          opening ? "opacity-0" : "opacity-100"
-        }`}
-      />
-
-      {/* Contenuto Centrale sopra le ante */}
+      {/* Contenuto Centrale */}
       <div
         className={`relative z-10 flex flex-col items-center justify-center px-6 text-center max-w-xl transition-all duration-500 ${
-          opening ? "opacity-0 scale-95" : "opacity-100 scale-100"
+          opening ? "opacity-0 scale-105" : "opacity-100 scale-100"
         }`}
       >
-        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-amber-200/30 bg-amber-950/50 px-4 py-1.5 text-[11px] uppercase tracking-[0.3em] text-amber-200 backdrop-blur-sm">
+        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-amber-200/35 bg-stone-950/55 px-4 py-1.5 text-[11px] uppercase tracking-[0.3em] text-amber-200 backdrop-blur-sm">
           <Sparkles className="h-3.5 w-3.5 text-amber-400" />
           <span>Bottega Solidale · Enna</span>
         </div>
 
-        <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-light text-amber-50 tracking-tight drop-shadow-md">
+        <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-light text-amber-50 tracking-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.7)]">
           BEE <span className="text-amber-400 font-normal">COOP</span>
         </h1>
 
-        <p className="mt-5 font-serif italic text-xl sm:text-2xl text-amber-100/95 leading-relaxed drop-shadow">
+        <p className="mt-5 font-serif italic text-xl sm:text-2xl text-amber-100 leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)]">
           &ldquo;Il nostro sogno prende forma anche grazie a te.&rdquo;
         </p>
 
@@ -138,7 +113,7 @@ export function ShopDoorIntro() {
         <button
           type="button"
           onClick={() => openDoor(true)}
-          className="mt-10 text-xs uppercase tracking-[0.22em] text-amber-100/75 underline decoration-amber-300/40 underline-offset-4 transition-colors hover:text-amber-200 cursor-pointer"
+          className="mt-10 text-xs uppercase tracking-[0.22em] text-amber-100/85 underline decoration-amber-300/50 underline-offset-4 transition-colors hover:text-amber-200 drop-shadow cursor-pointer"
         >
           Salta e vai allo shop
         </button>
