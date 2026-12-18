@@ -65,8 +65,8 @@ export function BeeBoxStory() {
       ref={sectionRef}
       className="relative bg-[#faf6ef] text-stone-800 border-b border-amber-900/10 min-h-[175vh] md:min-h-[210vh]"
     >
-      <div className="sticky top-0 min-h-[100dvh] flex items-center py-14 md:py-16 px-4 sm:px-6 md:px-10">
-        <div className="mx-auto w-full max-w-[1400px] flex flex-col gap-6 md:gap-8">
+      <div className="sticky top-0 min-h-[100dvh] flex items-center pt-20 pb-8 md:pt-24 md:pb-10 px-4 sm:px-6 md:px-10">
+        <div className="mx-auto w-full max-w-[1400px] flex flex-col gap-5 md:gap-6">
           {/* Video Bee Box a quasi piena larghezza controllato dallo scorrimento */}
           <div className="relative w-full overflow-hidden rounded-2xl md:rounded-3xl border border-amber-900/15 bg-[#f4ead8] shadow-xl">
             <video
@@ -76,7 +76,7 @@ export function BeeBoxStory() {
               preload="auto"
               autoPlay={reducedMotion}
               loop={reducedMotion}
-              className="w-full aspect-[16/9] max-h-[60dvh] md:max-h-[64dvh] object-cover block"
+              className="w-full aspect-[16/9] max-h-[46dvh] sm:max-h-[50dvh] md:max-h-[52dvh] object-cover block"
             >
               <source src="/video/bee-box.mp4" type="video/mp4" />
             </video>
