@@ -26,7 +26,16 @@ export function ShopDoorIntro() {
       document.body.style.overflow = "hidden"
     }
 
+    const handleReopen = () => {
+      setOpening(false)
+      setVisible(true)
+      document.body.style.overflow = "hidden"
+    }
+
+    window.addEventListener("beecoop:open-intro", handleReopen)
+
     return () => {
+      window.removeEventListener("beecoop:open-intro", handleReopen)
       document.body.style.overflow = ""
     }
   }, [])

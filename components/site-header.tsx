@@ -1,6 +1,6 @@
 "use client"
 
-import { MessageCircle } from "lucide-react"
+import { MessageCircle, Sparkles } from "lucide-react"
 
 const WHATSAPP_URL = `https://wa.me/393403965366?text=${encodeURIComponent(
   "Ciao Bee Coop! Vorrei informazioni sui vostri prodotti."
@@ -36,6 +36,15 @@ export function SiteHeader() {
           <a href="/#contact" className="hidden sm:inline transition-colors hover:text-amber-300">
             Contatti
           </a>
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent("beecoop:open-intro"))}
+            className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/35 bg-amber-500/15 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-amber-200 transition-all hover:bg-amber-500/30 hover:text-amber-50 cursor-pointer"
+            title="Torna alla porta d'ingresso animata"
+          >
+            <Sparkles className="h-3 w-3 text-amber-300" />
+            <span>Intro</span>
+          </button>
           <a
             href={WHATSAPP_URL}
             target="_blank"
