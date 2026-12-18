@@ -124,35 +124,87 @@ export function PartnerHive({ partners }: { partners?: GalleryItem[] }) {
 
         {/* Area Alveare con Ape che vola da un fornitore all'altro */}
         <div className="relative">
-          {/* Ape animata che passa sopra l'alveare */}
+          {/* Ape grande e realistica che ronza sopra l'alveare */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute z-30 animate-bee-flight"
           >
             <div className="relative flex items-center">
-              {/* Scia dorata */}
-              <div className="h-1 w-10 -mr-2 rounded-full bg-gradient-to-r from-transparent via-amber-400/50 to-amber-500/80 blur-[1px]" />
-              {/* Ape SVG */}
+              {/* Scia dorata di polline */}
+              <div className="h-1.5 w-16 -mr-3 rounded-full bg-gradient-to-r from-transparent via-amber-400/55 to-amber-500/85 blur-[1.5px]" />
+              {/* Ape realistica SVG grande */}
               <svg
-                width="38"
-                height="32"
-                viewBox="0 0 38 32"
+                width="74"
+                height="62"
+                viewBox="0 0 96 80"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
-                className="drop-shadow-[0_4px_8px_rgba(180,83,9,0.45)]"
+                className="drop-shadow-[0_8px_14px_rgba(69,26,3,0.45)]"
               >
-                {/* Ali */}
+                <defs>
+                  <radialGradient id="beeAbdomen" cx="45%" cy="35%" r="65%">
+                    <stop offset="0%" stopColor="#fde047" />
+                    <stop offset="55%" stopColor="#f59e0b" />
+                    <stop offset="100%" stopColor="#b45309" />
+                  </radialGradient>
+                  <radialGradient id="beeThorax" cx="40%" cy="35%" r="65%">
+                    <stop offset="0%" stopColor="#d97706" />
+                    <stop offset="70%" stopColor="#78350f" />
+                    <stop offset="100%" stopColor="#451a03" />
+                  </radialGradient>
+                  <linearGradient id="beeWing" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#ffffff" stopOpacity="0.92" />
+                    <stop offset="60%" stopColor="#fef3c7" stopOpacity="0.65" />
+                    <stop offset="100%" stopColor="#fde68a" stopOpacity="0.35" />
+                  </linearGradient>
+                </defs>
+
+                {/* Ali traslucide con venature */}
                 <g className="animate-bee-wings">
-                  <ellipse cx="17" cy="9" rx="6" ry="4" fill="#fef3c7" fillOpacity="0.9" stroke="#f59e0b" strokeWidth="1" />
-                  <ellipse cx="22" cy="10" rx="5" ry="3.5" fill="#fffbeb" fillOpacity="0.85" stroke="#f59e0b" strokeWidth="1" />
+                  <path
+                    d="M46 34 C34 10, 16 6, 14 18 C12 28, 30 34, 46 34 Z"
+                    fill="url(#beeWing)"
+                    stroke="#d97706"
+                    strokeOpacity="0.55"
+                    strokeWidth="1.2"
+                  />
+                  <path
+                    d="M52 33 C46 8, 28 2, 24 14 C21 24, 38 32, 52 33 Z"
+                    fill="url(#beeWing)"
+                    stroke="#b45309"
+                    strokeOpacity="0.6"
+                    strokeWidth="1.3"
+                  />
+                  <path d="M24 16 C32 20, 40 26, 48 32" stroke="#d97706" strokeOpacity="0.4" strokeWidth="0.9" />
+                  <path d="M28 11 C36 17, 43 24, 50 31" stroke="#d97706" strokeOpacity="0.35" strokeWidth="0.9" />
                 </g>
-                {/* Corpo */}
-                <ellipse cx="19" cy="18" rx="10" ry="6.5" fill="#f59e0b" stroke="#451a03" strokeWidth="1.5" />
-                {/* Strisce */}
-                <path d="M15 12.2V23.8M20 11.6V24.4M24.5 13V23" stroke="#292524" strokeWidth="2.4" strokeLinecap="round" />
-                {/* Occhio e antenna */}
-                <circle cx="26.5" cy="16.5" r="1.2" fill="#292524" />
-                <path d="M27.5 13.5C29 11 31 10.5 32 11.5" stroke="#451a03" strokeWidth="1.3" strokeLinecap="round" />
+
+                {/* Zampette */}
+                <path d="M44 52 L39 62 L35 64" stroke="#292524" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M52 54 L50 64 L47 67" stroke="#292524" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M60 52 L63 62 L66 64" stroke="#292524" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+
+                {/* Pungiglione */}
+                <path d="M18 45 L10 47 L18 49 Z" fill="#292524" />
+
+                {/* Addome a strisce realistiche */}
+                <ellipse cx="36" cy="45" rx="19" ry="13" fill="url(#beeAbdomen)" stroke="#451a03" strokeWidth="1.6" />
+                <path d="M26 34 C23 41, 23 49, 26 56" stroke="#1c1917" strokeWidth="4.5" strokeLinecap="round" />
+                <path d="M35 32.5 C32 41, 32 49, 35 57.5" stroke="#1c1917" strokeWidth="5" strokeLinecap="round" />
+                <path d="M44 33.5 C42 41, 42 49, 44 56.5" stroke="#1c1917" strokeWidth="4.5" strokeLinecap="round" />
+
+                {/* Torace peloso */}
+                <ellipse cx="56" cy="43" rx="12" ry="11" fill="url(#beeThorax)" stroke="#292524" strokeWidth="1.5" />
+                <path d="M50 34 C54 32, 60 32, 64 35" stroke="#fbbf24" strokeOpacity="0.65" strokeWidth="2" strokeLinecap="round" />
+
+                {/* Testa e occhio composto */}
+                <circle cx="69" cy="42" r="8.5" fill="#292524" />
+                <ellipse cx="72" cy="41" rx="3.2" ry="4.8" fill="#1c1917" stroke="#57534e" strokeWidth="0.8" />
+                <circle cx="73" cy="39.5" r="1.1" fill="#ffffff" fillOpacity="0.7" />
+
+                {/* Antenne */}
+                <path d="M74 35 C78 27, 84 25, 88 27" stroke="#292524" strokeWidth="1.8" strokeLinecap="round" />
+                <path d="M76 38 C81 32, 87 31, 91 34" stroke="#292524" strokeWidth="1.8" strokeLinecap="round" />
               </svg>
             </div>
           </div>

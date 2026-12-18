@@ -8,6 +8,7 @@ import { BlogSection } from "@/components/blog-section"
 import { AboutSection } from "@/components/about-section"
 import { CommunityGallery } from "@/components/community-gallery"
 import { ContactSection } from "@/components/contact-section"
+import { MusicToggle } from "@/components/music-toggle"
 import { getGallery, getPhotoGallery, getAbout, getProducts, getBlogPosts } from "@/lib/notion"
 
 // Forza il rendering dinamico per recuperare i dati in tempo reale ed evitare la scadenza degli URL delle immagini di Notion
@@ -44,6 +45,9 @@ export default async function Page() {
 
   return (
     <main id="top" className="relative min-h-screen bg-[#faf6ef] text-stone-900">
+      {/* Interruttore Musica Inno Bee Coop (Attiva / Disattiva) */}
+      <MusicToggle />
+
       {/* 1. L'Intro: La Porta della Bottega (solo prima visita della sessione) */}
       <ShopDoorIntro />
 
