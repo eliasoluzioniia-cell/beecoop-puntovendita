@@ -65,58 +65,58 @@ export function BeeBoxStory() {
       ref={sectionRef}
       className="relative bg-[#faf6ef] text-stone-800 border-b border-amber-900/10 min-h-[175vh] md:min-h-[210vh]"
     >
-      <div className="sticky top-0 min-h-[100dvh] flex items-center py-16 md:py-24 px-5 sm:px-6 md:px-14">
-        <div className="mx-auto max-w-7xl w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 sm:gap-10 lg:gap-16 items-center">
-            {/* Colonna Video Bee Box controllato dallo scorrimento */}
-            <div className="relative overflow-hidden rounded-3xl border border-amber-900/15 bg-[#f4ead8] shadow-lg">
-              <video
-                ref={videoRef}
-                muted
-                playsInline
-                preload="auto"
-                autoPlay={reducedMotion}
-                loop={reducedMotion}
-                className="w-full h-auto aspect-[4/3] sm:aspect-[16/10] object-cover block"
-              >
-                <source src="/video/bee-box.mp4" type="video/mp4" />
-              </video>
+      <div className="sticky top-0 min-h-[100dvh] flex items-center py-14 md:py-16 px-4 sm:px-6 md:px-10">
+        <div className="mx-auto w-full max-w-[1400px] flex flex-col gap-6 md:gap-8">
+          {/* Video Bee Box a quasi piena larghezza controllato dallo scorrimento */}
+          <div className="relative w-full overflow-hidden rounded-2xl md:rounded-3xl border border-amber-900/15 bg-[#f4ead8] shadow-xl">
+            <video
+              ref={videoRef}
+              muted
+              playsInline
+              preload="auto"
+              autoPlay={reducedMotion}
+              loop={reducedMotion}
+              className="w-full aspect-[16/9] max-h-[60dvh] md:max-h-[64dvh] object-cover block"
+            >
+              <source src="/video/bee-box.mp4" type="video/mp4" />
+            </video>
 
-              {/* Sottile barra di avanzamento legata allo scroll */}
-              {!reducedMotion && (
-                <div className="absolute inset-x-0 bottom-0 h-1 bg-stone-900/15">
-                  <div
-                    className="h-full bg-amber-500 transition-[width] duration-75"
-                    style={{ width: `${Math.round(progress * 100)}%` }}
-                  />
-                </div>
-              )}
-            </div>
+            {/* Sottile barra di avanzamento legata allo scroll */}
+            {!reducedMotion && (
+              <div className="absolute inset-x-0 bottom-0 h-1.5 bg-stone-900/15">
+                <div
+                  className="h-full bg-amber-500 transition-[width] duration-75"
+                  style={{ width: `${Math.round(progress * 100)}%` }}
+                />
+              </div>
+            )}
+          </div>
 
-            {/* Colonna Testo Affiancato */}
-            <div className="space-y-6">
-              <div className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-amber-800">
+          {/* Testo sotto al video, compatto e leggibile su desktop e mobile */}
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 px-1">
+            <div className="max-w-2xl space-y-2.5">
+              <div className="inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-amber-800">
                 <span className="h-px w-8 bg-amber-600" />
                 <span>La Nostra Missione</span>
               </div>
 
-              <h2 className="font-serif text-3xl sm:text-5xl font-light leading-[1.12] text-stone-900">
+              <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-light leading-[1.1] text-stone-900">
                 Non è solo una scatola. <span className="italic text-amber-700">È autonomia.</span>
               </h2>
 
-              <p className="text-base sm:text-lg leading-relaxed text-stone-700">
+              <p className="text-sm sm:text-base md:text-lg leading-relaxed text-stone-700">
                 Ogni Bee Box che scegli finanzia ore di lavoro reale, dignità e inclusione nel cuore della Sicilia.
                 Scegli la qualità della nostra terra, partecipa al cambiamento.
               </p>
+            </div>
 
-              <div className="pt-2">
-                <a
-                  href="#prodotti"
-                  className="inline-flex items-center gap-2 rounded-full bg-stone-900 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-amber-50 transition-all hover:bg-amber-700"
-                >
-                  Scegli la tua Bee Box
-                </a>
-              </div>
+            <div className="shrink-0">
+              <a
+                href="#prodotti"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-stone-900 px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-amber-50 transition-all hover:bg-amber-700"
+              >
+                Scegli la tua Bee Box
+              </a>
             </div>
           </div>
         </div>
