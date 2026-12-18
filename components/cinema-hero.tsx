@@ -46,27 +46,26 @@ export function CinemaHero() {
       className="relative flex min-h-[92vh] sm:min-h-screen w-full items-center justify-center overflow-hidden bg-stone-900 text-amber-50"
     >
       {/* Sfondo Video o Copertina Statica */}
-      <div className="absolute inset-0 z-0">
-        {useStaticCover || !canLoadVideo ? (
+      <div className="absolute inset-0 z-0 bg-stone-900">
+        {useStaticCover ? (
           <img
             src="/assets/blog/gruppo-raccolta-olive.jpg"
             alt="I soci della cooperativa Bee Coop a Borgo Cascino"
             className="h-full w-full object-cover brightness-110"
           />
-        ) : (
+        ) : canLoadVideo ? (
           <video
             autoPlay
             muted
             loop
             playsInline
-            preload="metadata"
-            poster="/assets/blog/gruppo-raccolta-olive.jpg"
+            preload="auto"
             onError={() => setUseStaticCover(true)}
             className="h-full w-full object-cover brightness-110"
           >
             <source src="/video/hero-beecoop.mp4" type="video/mp4" />
           </video>
-        )}
+        ) : null}
 
         {/* Leggero velo scuro caldo per massima leggibilità */}
         <div className="absolute inset-0 bg-gradient-to-b from-stone-950/40 via-stone-950/20 to-stone-950/50" />

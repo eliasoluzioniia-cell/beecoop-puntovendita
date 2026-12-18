@@ -48,10 +48,11 @@ export function ShopDoorIntro() {
     setOpening(true)
     sessionStorage.setItem(SESSION_KEY, "1")
     document.body.style.overflow = ""
+    // Avvia subito il video hero dietro mentre la porta sfuma
+    window.dispatchEvent(new CustomEvent("beecoop:intro-closed"))
 
     setTimeout(() => {
       setVisible(false)
-      window.dispatchEvent(new CustomEvent("beecoop:intro-closed"))
       if (scrollToShop) {
         const shopEl = document.getElementById("prodotti") || document.getElementById("shop")
         if (shopEl) {
